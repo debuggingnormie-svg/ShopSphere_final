@@ -7,9 +7,9 @@ public class ProductResponseDTO {
     private Long id;
     private String name;
 
-    private Double price;
+    private Double basePrice;
     private String description;
-    private String imageUrl;
+    private String previewImage;
     private String categoryName;
 
     private Integer stockLevel;

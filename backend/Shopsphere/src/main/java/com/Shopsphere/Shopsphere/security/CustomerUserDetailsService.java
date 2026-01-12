@@ -1,7 +1,7 @@
 package com.Shopsphere.Shopsphere.security;
 
 import com.Shopsphere.Shopsphere.entity.User;
-import com.Shopsphere.Shopsphere.repository.UserRepository;
+import com.Shopsphere.Shopsphere.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

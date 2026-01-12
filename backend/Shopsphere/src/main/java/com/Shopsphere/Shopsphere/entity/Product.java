@@ -19,9 +19,9 @@ public class Product {
 
     private String name; // title -> name
 
-    private Double price;
+    private Double basePrice;
     private String description;
-    private String imageUrl;
+    private String previewImage;
 
     // New fields
     private Integer stockLevel;

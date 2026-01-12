@@ -6,9 +6,9 @@ import lombok.Data;
 public class ProductRequestDTO {
     private String name; // title -> name
 
-    private Double price;
+    private Double basePrice;
     private String description;
-    private String imageUrl;
+    private String previewImage;
 
     private Long categoryId;
     private String categoryName;

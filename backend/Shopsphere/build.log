@@ -1,0 +1,81 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.Shopsphere:Shopsphere >----------------------
+[INFO] Building Shopsphere-Intelligent order fulfilment system 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Shopsphere ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ Shopsphere ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 56 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/UserController.java:[4,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/UserController.java:[17,13] cannot find symbol
+  symbol:   class UserService
+  location: class com.Shopsphere.Shopsphere.controllers.UserController
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/security/CustomerUserDetailsService.java:[4,44] package com.Shopsphere.Shopsphere.repository does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/security/CustomerUserDetailsService.java:[15,13] cannot find symbol
+  symbol:   class UserRepository
+  location: class com.Shopsphere.Shopsphere.security.CustomerUserDetailsService
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/CartController.java:[5,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/CartController.java:[15,13] cannot find symbol
+  symbol:   class CartService
+  location: class com.Shopsphere.Shopsphere.controllers.CartController
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/UserAuthController.java:[6,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/UserAuthController.java:[19,13] cannot find symbol
+  symbol:   class UserService
+  location: class com.Shopsphere.Shopsphere.controllers.UserAuthController
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/OrderController.java:[5,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/OrderController.java:[17,13] cannot find symbol
+  symbol:   class OrderService
+  location: class com.Shopsphere.Shopsphere.controllers.OrderController
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/ReviewController.java:[5,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/ReviewController.java:[17,13] cannot find symbol
+  symbol:   class ReviewService
+  location: class com.Shopsphere.Shopsphere.controllers.ReviewController
+[INFO] 12 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.390 s
+[INFO] Finished at: 2026-01-13T00:32:28+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project Shopsphere: Compilation failure: Compilation failure: 
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/UserController.java:[4,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/UserController.java:[17,13] cannot find symbol
+[ERROR]   symbol:   class UserService
+[ERROR]   location: class com.Shopsphere.Shopsphere.controllers.UserController
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/security/CustomerUserDetailsService.java:[4,44] package com.Shopsphere.Shopsphere.repository does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/security/CustomerUserDetailsService.java:[15,13] cannot find symbol
+[ERROR]   symbol:   class UserRepository
+[ERROR]   location: class com.Shopsphere.Shopsphere.security.CustomerUserDetailsService
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/CartController.java:[5,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/CartController.java:[15,13] cannot find symbol
+[ERROR]   symbol:   class CartService
+[ERROR]   location: class com.Shopsphere.Shopsphere.controllers.CartController
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/UserAuthController.java:[6,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/UserAuthController.java:[19,13] cannot find symbol
+[ERROR]   symbol:   class UserService
+[ERROR]   location: class com.Shopsphere.Shopsphere.controllers.UserAuthController
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/OrderController.java:[5,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/OrderController.java:[17,13] cannot find symbol
+[ERROR]   symbol:   class OrderService
+[ERROR]   location: class com.Shopsphere.Shopsphere.controllers.OrderController
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/ReviewController.java:[5,41] package com.Shopsphere.Shopsphere.service does not exist
+[ERROR] /D:/Shop_final/Shop_final/backend/Shopsphere/src/main/java/com/Shopsphere/Shopsphere/controllers/ReviewController.java:[17,13] cannot find symbol
+[ERROR]   symbol:   class ReviewService
+[ERROR]   location: class com.Shopsphere.Shopsphere.controllers.ReviewController
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
