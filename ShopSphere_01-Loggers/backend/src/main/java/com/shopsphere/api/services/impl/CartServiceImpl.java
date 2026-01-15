@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -26,9 +27,49 @@ public class CartServiceImpl implements CartService {
     private final com.shopsphere.api.services.InventoryService inventoryService;
 
     @Override
+    @Transactional
     public CartResponse getCart(Long userId) {
         Cart cart = getOrCreateCart(userId);
+        syncCartPrices(cart);
         return mapToResponse(cart);
+    }
+
+    private void syncCartPrices(Cart cart) {
+        boolean changed = false;
+        java.util.Iterator<CartItem> iterator = cart.getItems().iterator();
+
+        while (iterator.hasNext()) {
+            CartItem item = iterator.next();
+            Optional<Product> productOpt = productRepository.findById(item.getProductId());
+
+            if (productOpt.isPresent()) {
+                Product product = productOpt.get();
+                // Check for price change
+                if (!item.getPrice().equals(product.getBasePrice())) {
+                    item.setPrice(product.getBasePrice());
+                    changed = true;
+                }
+                // Check for name change
+                if (!item.getName().equals(product.getName())) {
+                    item.setName(product.getName());
+                    changed = true;
+                }
+                // Check for image change
+                if (item.getImage() == null || !item.getImage().equals(product.getPreviewImage())) {
+                    item.setImage(product.getPreviewImage());
+                    changed = true;
+                }
+            } else {
+                // Product no longer exists, remove from cart
+                iterator.remove();
+                changed = true;
+            }
+        }
+
+        if (changed) {
+            updateCartTotal(cart);
+            cartRepository.save(cart);
+        }
     }
 
     @Override
@@ -137,8 +178,25 @@ public class CartServiceImpl implements CartService {
         CartResponse response = new CartResponse();
         response.setId(cart.getId());
         response.setUserId(cart.getUserId());
-        response.setTotalAmount(cart.getTotalAmount());
-        response.setItems(cart.getItems().stream().map(this::mapItemToResponse).collect(Collectors.toList()));
+
+        List<CartItemResponse> itemResponses = cart.getItems().stream()
+                .map(this::mapItemToResponse)
+                .collect(Collectors.toList());
+        response.setItems(itemResponses);
+
+        // Core Business Logic for Pricing
+        double subtotal = itemResponses.stream()
+                .mapToDouble(item -> item.getPrice() * item.getQuantity())
+                .sum();
+        double tax = subtotal * 0.10;
+        double shipping = itemResponses.isEmpty() ? 0.0 : 50.0;
+        double totalAmount = subtotal + tax + shipping;
+
+        response.setSubtotal(subtotal);
+        response.setTax(tax);
+        response.setShipping(shipping);
+        response.setTotalAmount(totalAmount);
+
         return response;
     }
 

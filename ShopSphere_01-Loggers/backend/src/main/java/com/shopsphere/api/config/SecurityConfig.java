@@ -59,6 +59,18 @@ public class SecurityConfig {
                                                                 "/api/v1/products/**")
                                                 .hasRole("ADMIN")
 
+                                                // Admin Dashboard
+                                                .requestMatchers("/api/v1/dashboard/**").hasRole("ADMIN")
+
+                                                // Inventory (Direct Access)
+                                                .requestMatchers(org.springframework.http.HttpMethod.GET,
+                                                                "/api/v1/inventory/**")
+                                                .authenticated()
+                                                .requestMatchers("/api/v1/inventory/**").hasRole("ADMIN")
+
+                                                // Users
+                                                .requestMatchers("/api/v1/users/**").authenticated()
+
                                                 // Orders Access Control
                                                 .requestMatchers(org.springframework.http.HttpMethod.GET,
                                                                 "/api/v1/orders")

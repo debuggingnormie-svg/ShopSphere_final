@@ -65,6 +65,16 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     @Transactional
+    public void increaseStock(String productId, Integer quantity) {
+        Inventory inventory = inventoryRepository.findByProductId(productId)
+                .orElseThrow(() -> new RuntimeException("Inventory not found for product: " + productId));
+
+        inventory.setQuantity(inventory.getQuantity() + quantity);
+        inventoryRepository.save(inventory);
+    }
+
+    @Override
+    @Transactional
     public void initializeInventory(String productId, Integer quantity, Integer threshold) {
         if (inventoryRepository.findByProductId(productId).isPresent()) {
             return; // Already exists

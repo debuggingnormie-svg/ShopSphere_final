@@ -10,6 +10,8 @@ public interface InventoryService {
 
     void reduceStock(String productId, Integer quantity); // For internal use by OrderService
 
+    void increaseStock(String productId, Integer quantity); // For internal use by OrderService (Cancellation)
+
     void initializeInventory(String productId, Integer quantity, Integer threshold);
 
     void deleteInventory(String productId);

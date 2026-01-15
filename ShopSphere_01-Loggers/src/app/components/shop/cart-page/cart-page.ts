@@ -2,20 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Title } from '@angular/platform-browser';
-import { Cart } from '../cart/cart';
+import { Cart as CartComponent } from '../cart/cart';
 import { CartService } from '../../../services/cart';
-import { Product } from '../../../models/product';
-import { CartItem } from '../../../models/cart-item';
+import { Cart } from '../../../models/cart';
 
 @Component({
     selector: 'app-cart-page',
     standalone: true,
-    imports: [CommonModule, Cart],
+    imports: [CommonModule, CartComponent],
     templateUrl: './cart-page.html',
     styleUrls: ['./cart-page.css']
 })
 export class CartPage implements OnInit {
-    cartItems: CartItem[] = [];
+    cart: Cart | null = null;
 
     constructor(
         public cartService: CartService,
@@ -31,7 +30,7 @@ export class CartPage implements OnInit {
     loadCart(): void {
         this.cartService.getCart().subscribe({
             next: (cart) => {
-                this.cartItems = cart ? cart.items : [];
+                this.cart = cart;
             },
             error: (err) => console.error('Failed to load cart', err)
         });
@@ -39,7 +38,7 @@ export class CartPage implements OnInit {
 
     onUpdateQuantity(event: { itemId: number; quantity: number }): void {
         this.cartService.updateCartItem(event.itemId, event.quantity).subscribe({
-            next: (cart) => this.cartItems = cart ? cart.items : [],
+            next: (cart) => this.cart = cart,
             error: (err) => alert('Failed to update quantity.')
         });
     }
@@ -47,7 +46,7 @@ export class CartPage implements OnInit {
     onRemoveItem(itemId: number): void {
         if (confirm('Are you sure you want to remove this item?')) {
             this.cartService.removeItem(itemId).subscribe({
-                next: (cart) => this.cartItems = cart ? cart.items : [],
+                next: (cart) => this.cart = cart,
                 error: (err) => alert('Failed to remove item.')
             });
         }
@@ -58,7 +57,7 @@ export class CartPage implements OnInit {
     }
 
     onCheckout(): void {
-        if (this.cartItems.length === 0) {
+        if (!this.cart || !this.cart.items || this.cart.items.length === 0) {
             alert('Your cart is empty.');
             return;
         }

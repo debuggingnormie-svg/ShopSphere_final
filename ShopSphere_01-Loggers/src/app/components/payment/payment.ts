@@ -9,6 +9,7 @@ import { OrderService } from '../../services/order';
 import { ProductService } from '../../services/product';
 import { InventoryService } from '../../services/inventory';
 import { Order, OrderStatus, Address } from '../../models/order';
+import { Cart } from '../../models/cart';
 import { CartItem } from '../../models/cart-item';
 
 @Component({
@@ -19,6 +20,7 @@ import { CartItem } from '../../models/cart-item';
   styleUrls: ['./payment.css']
 })
 export class Payment implements OnInit {
+  cart: Cart | null = null;
   cartItems: CartItem[] = [];
   isLoading = false;
   errorMessage = '';
@@ -40,22 +42,19 @@ export class Payment implements OnInit {
   cardCvv = '';
 
   get subtotal(): number {
-    return this.cartItems.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
+    return this.cart?.subtotal || 0;
   }
 
   get tax(): number {
-    return this.subtotal * 0.1;
+    return this.cart?.tax || 0;
   }
 
   get shipping(): number {
-    return this.cartItems.length > 0 ? 15.0 : 0;
+    return this.cart?.shipping || 0;
   }
 
   get total(): number {
-    return this.subtotal + this.tax + this.shipping;
+    return this.cart?.totalAmount || 0;
   }
 
   constructor(
@@ -77,6 +76,7 @@ export class Payment implements OnInit {
     // Load cart from server
     this.cartService.getCart().subscribe({
       next: (cart) => {
+        this.cart = cart;
         this.cartItems = cart ? cart.items : [];
         if (this.cartItems.length === 0) {
           this.router.navigate(['/products']);
@@ -113,17 +113,6 @@ export class Payment implements OnInit {
       return;
     }
 
-    /* Stock validation removed as we don't have stock data in CartItem. 
-       Backend should validate order placement. */
-    const stockErrors: string[] = [];
-
-    // ...
-
-    if (stockErrors.length > 0) {
-      this.errorMessage = 'Cannot proceed with checkout:\n\n' + stockErrors.join('\n');
-      return;
-    }
-
     this.isLoading = true;
     this.errorMessage = '';
 
@@ -133,20 +122,14 @@ export class Payment implements OnInit {
     estimated.setDate(today.getDate() + 7);
     const estimatedDelivery = estimated.toLocaleDateString('en-IN');
 
-    const orderItems = this.cartItems.map(i => ({
-      productId: i.productId,
-      name: i.name,
-      image: i.image,
-      quantity: i.quantity,
-      price: i.price
-    }));
-
+    // Backend will fetch items from Cart and calculate amount.
+    // We send minimal required fields.
     const payload: Omit<Order, 'id'> = {
       userId: user.id,
       placedOn,
-      amount: this.total,
+      amount: 0, // Ignored by backend
       status: 'Confirmed' as OrderStatus,
-      items: orderItems,
+      items: [], // Ignored by backend
       estimatedDelivery,
       logistics: {
         carrier: 'Not assigned',
@@ -158,8 +141,12 @@ export class Payment implements OnInit {
 
     this.orderService.createOrder(payload).subscribe({
       next: () => {
-        // Backend should handle inventory updates
-        this.cartService.clearCart().subscribe();
+        // Backend handles inventory updates and cart clearing
+        // We just need to refresh local cart state (which is done via clearCart usually, but let's just navigate)
+        // Ideally, we should call cartService.getCart() to see empty state, or rely on the fact that we are navigating away.
+        // Actually, backend clears the cart. We should locally clear too to update UI immediately?
+        // App component subscribes to cart$. 
+        this.cartService.clearCart().subscribe(); // Sync frontend state
         this.router.navigate(['/orders']);
       },
       error: err => {

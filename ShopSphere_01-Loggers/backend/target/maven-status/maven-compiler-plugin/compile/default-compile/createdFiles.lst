@@ -41,6 +41,7 @@ com\shopsphere\api\repositories\OrderRepository.class
 com\shopsphere\api\dto\responseDTO\LogisticsResponse.class
 com\shopsphere\api\dto\responseDTO\ProductResponse$ProductResponseBuilder.class
 com\shopsphere\api\enums\OrderStatus.class
+com\shopsphere\api\services\impl\OrderServiceImpl$1.class
 com\shopsphere\api\controllers\DashboardController.class
 com\shopsphere\api\services\DashboardService.class
 com\shopsphere\api\entity\Address$AddressBuilder.class

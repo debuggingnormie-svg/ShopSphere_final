@@ -1,5 +1,5 @@
 <div class="cart-page-container">
-    <app-cart [items]="cartItems" (updateQuantity)="onUpdateQuantity($event)" (removeItem)="onRemoveItem($event)"
+    <app-cart [cart]="cart" (updateQuantity)="onUpdateQuantity($event)" (removeItem)="onRemoveItem($event)"
         (continueShopping)="onContinueShopping()" (checkout)="onCheckout()">
     </app-cart>
 </div>

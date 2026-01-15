@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CartItem } from '../../../models/cart-item';
+import { Cart as CartModel } from '../../../models/cart';
 
 @Component({
   selector: 'app-cart',
@@ -11,7 +12,8 @@ import { CartItem } from '../../../models/cart-item';
   styleUrl: './cart.css'
 })
 export class Cart {
-  @Input() items: CartItem[] = [];
+  @Input() cart: CartModel | null = null;
+
   @Output() updateQuantity = new EventEmitter<{
     itemId: number;
     quantity: number;
@@ -20,8 +22,12 @@ export class Cart {
   @Output() continueShopping = new EventEmitter<void>();
   @Output() checkout = new EventEmitter<void>();
 
+  get items(): CartItem[] {
+    return this.cart?.items || [];
+  }
+
   get hasItems(): boolean {
-    return this.items && this.items.length > 0;
+    return this.items.length > 0;
   }
   onContinueShopping(): void {
     this.continueShopping.emit();
@@ -32,24 +38,19 @@ export class Cart {
   }
 
   get subtotal(): number {
-    return this.items.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
+    return this.cart?.subtotal || 0;
   }
 
   get tax(): number {
-    // 10% tax
-    return this.subtotal * 0.1;
+    return this.cart?.tax || 0;
   }
 
   get shipping(): number {
-    // Flat shipping 50 if items exist
-    return this.items.length > 0 ? 50.0 : 0;
+    return this.cart?.shipping || 0;
   }
 
   get total(): number {
-    return this.subtotal + this.tax + this.shipping;
+    return this.cart?.totalAmount || 0;
   }
 
   decrease(item: CartItem): void {

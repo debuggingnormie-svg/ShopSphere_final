@@ -56,7 +56,32 @@ public class UserServiceImpl implements UserService {
                     log.error("User not found with ID: {}", id);
                     return new RuntimeException("User not found");
                 });
+
+        checkAccess(user);
+
         return UserResponse.fromEntity(user);
+    }
+
+    private void checkAccess(User targetUser) {
+        org.springframework.security.core.Authentication auth = org.springframework.security.core.context.SecurityContextHolder
+                .getContext().getAuthentication();
+
+        // If system call or anonymous (shouldn't happen due to security filter),
+        // careful.
+        if (auth == null || !auth.isAuthenticated())
+            return;
+
+        boolean isAdmin = auth.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+
+        if (!isAdmin) {
+            String currentUserEmail = auth.getName();
+            if (!currentUserEmail.equals(targetUser.getEmail())) {
+                log.warn("Access Denied: User {} tried to access data of user {}", currentUserEmail,
+                        targetUser.getEmail());
+                throw new RuntimeException("Access Denied: You do not have permission to view/edit this profile.");
+            }
+        }
     }
 
     @Override
@@ -67,6 +92,8 @@ public class UserServiceImpl implements UserService {
                     log.error("User not found for update with ID: {}", id);
                     return new RuntimeException("User not found");
                 });
+
+        checkAccess(existing);
 
         if (updateRequest != null) {
             if (updateRequest.getName() != null)
