@@ -1,0 +1,93 @@
+<div class="customizer-root">
+  <button (click)="back.emit()" class="customizer-back">
+    ← Back to Catalog
+  </button>
+
+  <div class="customizer-grid">
+    <!-- Left preview -->
+    <div class="customizer-preview-card">
+      <div class="customizer-preview-image-wrapper">
+        <img [src]="product.previewImage" [alt]="product.name" class="customizer-preview-image" />
+        <div class="customizer-preview-badge">Preview</div>
+      </div>
+
+      <div class="customizer-summary">
+        <h4>Your Customization</h4>
+        <p>Color: {{ selectedColor || '–' }}</p>
+        <p>Size: {{ selectedSize || '–' }}</p>
+        <p>Material: {{ selectedMaterial || '–' }}</p>
+      </div>
+    </div>
+
+    <!-- Right options -->
+    <div class="customizer-options-card">
+      <div class="customizer-header">
+        <h2>{{ product.name }}</h2>
+        <p *ngIf="product.description">{{ product.description }}</p>
+      </div>
+
+      <div class="customizer-pricing">
+        <div class="row">
+          <span>Base Price:</span>
+          <span class="strike">₹{{ product.basePrice.toFixed(2) }}</span>
+        </div>
+        <div class="row total-row">
+          <span>Total Price:</span>
+          <span class="total-price">₹{{ totalPrice.toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <!-- Colors -->
+      <div class="customizer-section" *ngIf="colourOptions.length">
+        <label>Select Color</label>
+        <div class="option-grid option-grid-3">
+          <button *ngFor="let opt of colourOptions" type="button" (click)="selectColour(opt.label)"
+            [class.option-selected]="selectedColor === opt.label" class="option-pill">
+            {{ opt.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="customizer-section" *ngIf="sizeOptions.length">
+        <label>Select Size</label>
+        <div class="option-grid option-grid-5">
+          <button *ngFor="let opt of sizeOptions" type="button" (click)="selectSize(opt.label)"
+            [class.option-selected]="selectedSize === opt.label" class="option-pill">
+            {{ opt.label }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Materials -->
+      <div class="customizer-section" *ngIf="materialOptions.length">
+        <label>Select Material</label>
+        <div class="material-list">
+          <button *ngFor="let opt of materialOptions" type="button" (click)="selectMaterial(opt.label)"
+            class="material-item" [class.option-selected]="selectedMaterial === opt.label">
+            <span>{{ opt.label }}</span>
+            <span *ngIf="selectedMaterial === opt.label">✔</span>
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="!isInStock" class="out-of-stock-message">
+        ⚠️ This product is currently out of stock.
+      </div>
+
+      <button type="button" (click)="handleAddToCart()" class="customizer-add-btn" [disabled]="!isInStock">
+        🛒 Add to Cart
+      </button>
+
+      <div *ngIf="showSuccess" class="customizer-success">
+        ✔ Added to cart successfully!
+      </div>
+
+      <div class="customizer-delivery">
+        <h4>Delivery Information</h4>
+        <p>Handmade products typically take 7–14 days for crafting and delivery.</p>
+        <p>Exact timeline will be provided after order confirmation.</p>
+      </div>
+    </div>
+  </div>
+</div>
